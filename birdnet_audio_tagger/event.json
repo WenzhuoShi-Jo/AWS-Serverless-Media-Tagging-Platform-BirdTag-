@@ -1,0 +1,10 @@
+{
+  "Records": [
+    {
+      "s3": {
+        "bucket": { "name": "any-bucket-name" },
+        "object": { "key": "uploads/sample.mp3" }
+      }
+    }
+  ]
+}

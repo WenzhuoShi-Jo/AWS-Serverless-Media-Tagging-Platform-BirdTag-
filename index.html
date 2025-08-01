@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>BirdTag UI (Modernized)</title>
+</head>
+
+<body class="bg-slate-100 font-sans min-h-screen flex flex-col">
+
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="container mx-auto px-6 py-5 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <svg class="w-8 h-8 text-emerald-600 align-middle mb-1" viewBox="0 0 24 24" fill="currentColor"
+          xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M23 3a10.9 10.9 0 0 1-3.14 1.53A4.48 4.48 0 0 0 22.4.36a9.09 9.09 0 0 1-2.88 1.1A4.48 4.48 0 0 1 16.11 0c-2.5 0-4.51 2.01-4.51 4.5 0 .35.04.7.11 1.03C7.69 5.4 4.07 3.7 1.64.9c-.38.65-.6 1.4-.6 2.2 0 1.52.77 2.86 1.95 3.65A4.48 4.48 0 0 1 .96 6v.06c0 2.13 1.52 3.91 3.54 4.31-.37.1-.76.16-1.16.16-.28 0-.55-.03-.81-.08.55 1.7 2.16 2.94 4.07 2.97A9.05 9.05 0 0 1 0 19.54 12.8 12.8 0 0 0 6.92 22c8.32 0 12.87-6.89 12.87-12.87 0-.2 0-.39-.01-.58A9.22 9.22 0 0 0 23 3z" />
+        </svg>
+        <h1 class="text-3xl font-bold text-emerald-700">BirdTag Storage</h1>
+      </div>
+      <nav class="flex items-center space-x-6">
+        <a href="#" class="text-slate-600 hover:text-emerald-600 font-medium transition-colors">Home</a>
+        <a href="#section-subscriptions" class="text-slate-600 hover:text-emerald-600 font-medium transition-colors">My Subscriptions</a>
+        <!-- This is the Sign Out button -->
+        <button id="signOutBtn"
+          class="px-6 py-2.5 rounded-lg border-2 border-emerald-600 text-emerald-600 font-semibold hover:bg-emerald-600 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-opacity-50 flex items-center">
+          <svg class="w-5 h-5 mr-2 -ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+          Sign Out
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-4 sm:px-6 py-12 flex-1 space-y-12 md:space-y-16">
+
+    <section id="section-upload" class="bg-white rounded-xl shadow-lg p-8 md:p-10">
+      <div class="flex items-center mb-8">
+        <span
+          class="bg-emerald-600 text-white rounded-full w-10 h-10 flex items-center justify-center text-xl font-bold mr-4">1</span>
+        <h2 class="text-3xl font-semibold text-emerald-700">Upload Media File</h2>
+      </div>
+
+      <!-- File upload area -->
+      <div class="grid lg:grid-cols-3 gap-8 items-start">
+        <!-- Upload area -->
+        <div class="lg:col-span-2 space-y-6">
+          <!-- Drag and drop upload area -->
+          <label for="fileInput" id="dropZone"
+            class="group flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-emerald-400 transition-all duration-300 rounded-xl p-12 cursor-pointer bg-gradient-to-br from-slate-50 to-white hover:from-emerald-50 hover:to-emerald-25 relative overflow-hidden">
+
+            <!-- Background decoration -->
+            <div
+              class="absolute inset-0 bg-gradient-to-r from-emerald-500/5 to-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            </div>
+
+            <!-- Upload icon -->
+            <div class="relative z-10 flex flex-col items-center">
+              <div
+                class="bg-emerald-100 group-hover:bg-emerald-200 transition-colors duration-300 rounded-full p-6 mb-6">
+                <svg class="w-16 h-16 text-emerald-600 group-hover:text-emerald-700 transition-colors duration-300"
+                  xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                  stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M12 16.5V9.75m0 0l-3.75 3.75M12 9.75l3.75 3.75M17.25 8.25H6.75a4.5 4.5 0 000 9h10.5a4.5 4.5 0 000-9z" />
+                </svg>
+              </div>
+
+              <h3 class="text-xl font-semibold text-slate-700 mb-2">Drag and drop files here</h3>
+              <p class="text-lg font-medium text-slate-600 mb-1">or <span
+                  class="text-emerald-600 font-semibold hover:text-emerald-700 transition-colors">click to select
+                  files</span></p>
+
+              <!-- Supported file types -->
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-sm font-medium">JPG</span>
+                <span class="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-sm font-medium">PNG</span>
+                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">MP4</span>
+                <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">MP3</span>
+                <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">WAV</span>
+              </div>
+            </div>
+
+            <input id="fileInput" type="file" accept="image/*,audio/*,video/*" class="hidden" />
+          </label>
+
+          <!-- File preview area -->
+          <div id="filePreview" class="hidden bg-slate-50 rounded-xl p-6 border-2 border-slate-200">
+            <div class="flex items-start justify-between mb-4">
+              <h4 class="text-lg font-semibold text-slate-700">File Preview</h4>
+              <button id="removeFile" class="text-slate-400 hover:text-red-500 transition-colors">
+                <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                  stroke-width="1.5" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+              <!-- File preview content -->
+              <div class="md:col-span-2">
+                <div id="previewContent" class="bg-white rounded-lg border border-slate-200 overflow-hidden">
+                  <!-- Preview content will be dynamically inserted here -->
+                </div>
+              </div>
+
+              <!-- File information -->
+              <div class="space-y-4">
+                <div class="bg-white rounded-lg p-4 border border-slate-200">
+                  <h5 class="font-semibold text-slate-700 mb-3">File Information</h5>
+                  <div class="space-y-2 text-sm">
+                    <div class="flex justify-between">
+                      <span class="text-slate-500">File Name:</span>
+                      <span id="fileName" class="font-medium text-slate-700 truncate ml-2"></span>
+                    </div>
+                    <div class="flex justify-between">
+                      <span class="text-slate-500">Size:</span>
+                      <span id="fileSize" class="font-medium text-slate-700"></span>
+                    </div>
+                    <div class="flex justify-between">
+                      <span class="text-slate-500">Type:</span>
+                      <span id="fileType" class="font-medium text-slate-700"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right operation panel -->
+        <div class="space-y-6">
+          <!-- Upload button -->
+          <button id="uploadBtn"
+            class="w-full btn-accent px-6 py-4 rounded-xl shadow-lg flex items-center justify-center space-x-3 text-lg font-semibold bg-emerald-600 text-white shadow-md hover:bg-emerald-700 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 focus:ring-offset-slate-100 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:transform-none">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="w-6 h-6 mr-2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
+            </svg>
+            Start Upload
+          </button>
+
+          <!-- Progress bar -->
+          <div id="uploadProgress" class="hidden bg-white rounded-lg p-4 border border-slate-200">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-medium text-slate-700">Upload Progress</span>
+              <span id="progressPercentage" class="text-sm font-bold text-emerald-600">0%</span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-3 overflow-hidden">
+              <div id="progressBar"
+                class="bg-gradient-to-r from-emerald-500 to-emerald-600 h-3 rounded-full transition-all duration-300 ease-out"
+                style="width: 0%"></div>
+            </div>
+            <div id="uploadSpeed" class="text-xs text-slate-500 mt-2"></div>
+          </div>
+
+          <!-- Status information -->
+          <div id="uploadStatusCard" class="bg-white rounded-lg p-4 border border-slate-200">
+            <div class="flex items-start space-x-3">
+              <div id="statusIcon"
+                class="flex-shrink-0 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center">
+                <svg class="w-4 h-4 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                  stroke-width="1.5" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                </svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p id="uploadStatus" class="text-sm text-slate-600">Please select a file to upload</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Upload history -->
+          <div class="bg-slate-50 rounded-lg p-4 border border-slate-200">
+            <h5 class="font-semibold text-slate-700 mb-3 flex items-center">
+              <svg class="w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Recent Uploads
+            </h5>
+            <div id="uploadHistory" class="space-y-2 text-sm text-slate-600">
+              <p class="text-slate-400 italic">No upload history</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="section-queries" class="bg-white rounded-xl shadow-lg p-8 md:p-10">
+      <div class="flex items-center mb-8">
+        <span
+          class="bg-emerald-600 text-white rounded-full w-10 h-10 flex items-center justify-center text-xl font-bold mr-4">2</span>
+        <h2 class="text-3xl font-semibold text-emerald-700">Search by Bird Tag</h2>
+      </div>
+
+      <div class="bg-slate-50 rounded-lg p-6 md:p-8 mb-8 border border-slate-200">
+        <h3 class="text-xl font-semibold text-emerald-600 mb-6">Search by Bird Tag</h3>
+        <form id="tagSearchForm" class="space-y-6">
+          <div>
+            <label for="tags" class="block text-sm font-medium text-slate-700 mb-1">Bird Species (comma separated)</label>
+            <input id="tags" name="tags" type="text"
+              class="bg-white border border-slate-300 rounded-lg px-4 py-2.5 text-slate-700 w-full md:w-[500px]"
+              placeholder="e.g. Crow,Sparrow" />
+          </div>
+          <button type="submit"
+            class="w-full sm:w-auto px-8 py-3 rounded-lg bg-emerald-600 text-white font-semibold shadow-md hover:bg-emerald-700 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-opacity-50 flex items-center justify-center text-lg">
+            <svg class="w-5 h-5 mr-2 -ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"></path>
+            </svg>
+            Search
+          </button>
+        </form>
+      </div>
+
+      <div class="bg-slate-50 rounded-lg p-6 md:p-8 border border-slate-200">
+        <h3 class="text-xl font-semibold text-emerald-600 mb-6">Search by Thumbnail URL</h3>
+        <form id="urlSearchForm" class="flex flex-col sm:flex-row items-stretch gap-3">
+          <input id="thumbnailUrl" name="thumbnailUrl" type="text"
+            class="bg-white border border-slate-300 rounded-lg px-4 py-2.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 placeholder-slate-400 min-w-[340px] md:w-[400px] flex-1"
+            placeholder="https://your-bucket.s3.amazonaws.com/images/abc-thumb.jpg" />
+          <button type="submit"
+            class="w-full sm:w-auto px-8 py-3 rounded-lg bg-emerald-600 text-white font-semibold shadow-md hover:bg-emerald-700 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-opacity-50 flex items-center justify-center text-lg">
+            <svg class="w-5 h-5 mr-2 -ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-3A2.25 2.25 0 008.25 5.25V9m7.5 0v10.5A2.25 2.25 0 0113.5 21h-3a2.25 2.25 0 01-2.25-2.25V9m7.5 0h-7.5">
+              </path>
+            </svg>
+            Find Full Image
+          </button>
+        </form>
+      </div>
+
+      <!-- Advanced: Search by Tag Counts (AND logic) -->
+      <div class="bg-slate-50 rounded-lg p-6 md:p-8 mb-8 border border-slate-200">
+        <h3 class="text-xl font-semibold text-emerald-600 mb-6">Search by Tag Counts (AND logic)</h3>
+        <form id="countsSearchForm" class="space-y-6">
+          <div id="tagCountInputs" class="space-y-4"></div>
+          <button type="button" id="addTagCountBtn" class="mb-4 px-4 py-2 rounded bg-emerald-100 text-emerald-700 font-semibold hover:bg-emerald-200">Add tag</button>
+          <button type="submit" class="w-full sm:w-auto px-8 py-3 rounded-lg bg-emerald-600 text-white font-semibold shadow-md hover:bg-emerald-700 transition-colors flex items-center justify-center text-lg">
+            <svg class="w-5 h-5 mr-2 -ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"></path></svg>
+            Search by Counts
+          </button>
+        </form>
+      </div>
+
+      <!-- Advanced: Search by File ID (find all files with the same tags) -->
+      <div class="bg-slate-50 rounded-lg p-6 md:p-8 mb-8 border border-slate-200">
+        <h3 class="text-xl font-semibold text-emerald-600 mb-6">Search by File ID (find all files with the same tags)</h3>
+        <form id="filetagsSearchForm" class="flex flex-col sm:flex-row items-stretch gap-3">
+          <input id="filetagsFileId" name="filetagsFileId" type="text" class="bg-white border border-slate-300 rounded-lg px-4 py-2.5 text-slate-700 min-w-[200px] flex-1" placeholder="Enter file ID (e.g. images/crows_1.jpg)" />
+          <button type="submit" class="w-full sm:w-auto px-8 py-3 rounded-lg bg-emerald-600 text-white font-semibold shadow-md hover:bg-emerald-700 transition-colors flex items-center justify-center text-lg">
+            <svg class="w-5 h-5 mr-2 -ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"></path></svg>
+            Search by File ID
+          </button>
+        </form>
+      </div>
+
+      <p id="queryStatus" class="mt-6 text-sm text-slate-600 h-6"></p>
+    </section>
+
+    <section id="section-results" class="bg-white rounded-xl shadow-lg p-8 md:p-10">
+      <div class="flex items-center mb-8">
+        <span
+          class="bg-emerald-600 text-white rounded-full w-10 h-10 flex items-center justify-center text-xl font-bold mr-4">3</span>
+        <h2 class="text-3xl font-semibold text-emerald-700">Search Results</h2>
+      </div>
+      <div id="resultsContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      </div>  
+      <div id="noResults" class="text-center text-slate-500 mt-10 py-8 hidden">
+        <svg class="w-16 h-16 text-slate-400 mx-auto mb-4" xmlns="http://www.w3.org/2000/svg" fill="none"
+          viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+        </svg>
+        <p class="text-xl font-medium mt-2">No results found</p>
+        <p class="text-sm text-slate-400">Please try adjusting your search or upload a new media file</p>
+      </div>
+    </section>
+
+    <section id="section-subscriptions" class="bg-white rounded-xl shadow-lg p-8 md:p-10">
+      <div class="flex items-center mb-8">
+        <span
+          class="bg-emerald-600 text-white rounded-full w-10 h-10 flex items-center justify-center text-xl font-bold mr-4">4</span>
+        <h2 class="text-3xl font-semibold text-emerald-700">My Subscriptions</h2>
+      </div>
+      
+      <div class="bg-slate-50 rounded-lg p-6 md:p-8 border border-slate-200">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="text-xl font-semibold text-emerald-600">Select Bird Tags You're Interested In</h3>
+          <button id="selectAllBtn" class="text-sm text-emerald-600 hover:text-emerald-700 font-medium transition-colors">
+            Select All
+          </button>
+        </div>
+        <div class="mb-6">
+          <label for="subscriptionEmail" class="block text-sm font-medium text-slate-700 mb-1">Subscribe to Email</label>
+          <input id="subscriptionEmail" type="email" class="w-full bg-white border border-slate-300 rounded-lg px-4 py-2.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" placeholder="Please enter your email address to subscribe" />
+        </div>
+        
+        <p class="text-slate-600 mb-6">Choose the bird species you want to follow for personalized content recommendations</p>
+        
+        <!-- Bird tags grid -->
+        <div id="birdTagsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 mb-8">
+          <!-- Tags will be dynamically generated here -->
+        </div>
+        
+        <!-- Selected tags display -->
+        <div class="mb-6">
+          <h4 class="text-lg font-medium text-slate-700 mb-3">Selected Tags (<span id="selectedCount">0</span>)</h4>
+          <div id="selectedTagsDisplay" class="flex flex-wrap gap-2 min-h-[2.5rem] p-3 bg-white rounded-lg border border-slate-200">
+            <span class="text-slate-400 text-sm">No tags selected</span>
+          </div>
+        </div>
+        
+        <!-- Action buttons -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button id="saveSubscriptionsBtn"
+            class="flex-1 px-6 py-3 rounded-lg bg-emerald-600 text-white font-semibold shadow-md hover:bg-emerald-700 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-opacity-50 flex items-center justify-center">
+            <svg class="w-5 h-5 mr-2 -ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+            </svg>
+            Save Subscriptions
+          </button>
+          <button id="clearSubscriptionsBtn"
+            class="sm:w-auto px-6 py-3 rounded-lg border-2 border-slate-300 text-slate-600 font-semibold hover:border-slate-400 hover:text-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-slate-300 focus:ring-opacity-50 flex items-center justify-center">
+            <svg class="w-5 h-5 mr-2 -ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+            </svg>
+            Clear All
+          </button>
+        </div>
+        
+        <!-- Status message -->
+        <div id="subscriptionStatus" class="mt-4 text-sm text-center h-6"></div>
+      </div>
+    </section>
+
+    <section id="section-bulk-tagging" class="bg-white rounded-xl shadow-lg p-8 md:p-10 mt-12">
+      <div class="flex items-center mb-8">
+        <span class="bg-emerald-600 text-white rounded-full w-10 h-10 flex items-center justify-center text-xl font-bold mr-4">Bulk</span>
+        <h2 class="text-2xl font-semibold text-emerald-700">Batch Tag / Untag Files</h2>
+      </div>
+      <form id="bulkTagForm" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">S3 File URLs (one per line)</label>
+          <textarea id="bulkTagUrls" class="w-full bg-white border border-slate-300 rounded-lg px-4 py-2.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" rows="4" placeholder="https://mbb-media-upload.s3.amazonaws.com/xxx.jpg&#10;https://mbb-media-upload.s3.amazonaws.com/yyy.mp4"></textarea>
+        </div>
+        <div class="flex items-center gap-4">
+          <label class="block text-sm font-medium text-slate-700 mb-1">Operation</label>
+          <select id="bulkTagOperation" class="bg-white border border-slate-300 rounded-lg px-3 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+            <option value="1">Add Tag(s)</option>
+            <option value="0">Remove Tag(s)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Tags and Counts (e.g. crow,2)</label>
+          <input id="bulkTagTags" type="text" class="w-full bg-white border border-slate-300 rounded-lg px-4 py-2.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" placeholder="Crow,1;Pigeon,2" />
+          <p class="text-xs text-slate-500 mt-1">Use <b>;</b> to separate multiple tags, e.g. <code>crow,1;pigeon,2</code></p>
+        </div>
+        <button type="submit" class="px-6 py-3 rounded-lg bg-emerald-600 text-white font-semibold shadow-md hover:bg-emerald-700 transition-colors text-lg">Submit</button>
+        <div id="bulkTagStatus" class="mt-3 text-sm min-h-[24px]"></div>
+      </form>
+    </section>
+
+    <section id="section-bulk-delete" class="bg-white rounded-xl shadow-lg p-8 md:p-10 mt-12">
+      <div class="flex items-center mb-8">
+        <span class="bg-red-600 text-white rounded-full w-10 h-10 flex items-center justify-center text-xl font-bold mr-4">Del</span>
+        <h2 class="text-2xl font-semibold text-red-700">Deleting files (in batches)</h2>
+      </div>
+      <form id="bulkDeleteForm" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">S3 file URLs (one per line)</label>
+          <textarea id="bulkDeleteUrls" class="w-full bg-white border border-slate-300 rounded-lg px-4 py-2.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500" rows="4" placeholder="https://mbb-media-upload.s3.amazonaws.com/xxx.jpg&#10;https://mbb-media-upload.s3.amazonaws.com/yyy.mp4"></textarea>
+        </div>
+        <button type="submit" class="px-6 py-3 rounded-lg bg-red-600 text-white font-semibold shadow-md hover:bg-red-700 transition-colors text-lg">Delete</button>
+        <div id="bulkDeleteStatus" class="mt-3 text-sm min-h-[24px]"></div>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 mt-16">
+    <div class="container mx-auto px-6 py-8 text-center text-slate-500 text-sm">
+      &copy; 2025 Monash University Bird Enthusiasts – BirdTag UI. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+
+    const COGNITO_DOMAIN = "us-east-1vpkvtkej5.auth.us-east-1.amazoncognito.com";
+    const CLIENT_ID = "mf2pfi0ba6f2p3mhs14h3p681";
+
+   
+    const LOGIN_URL =
+      `https://${COGNITO_DOMAIN}/login` +
+      `?client_id=${CLIENT_ID}` +
+      `&response_type=code` +
+      `&scope=email+openid+phone+profile` +
+      `&redirect_uri=${encodeURIComponent("https://prod.d2cb69b6r7wrvj.amplifyapp.com")}`;
+
+    document.getElementById("signOutBtn").addEventListener("click", () => {
+    
+      localStorage.removeItem("idToken");
+      localStorage.removeItem("accessToken");
+   
+
+      
+      const logoutUrl =
+        `https://${COGNITO_DOMAIN}/logout` +
+        `?client_id=${CLIENT_ID}` +
+        `&logout_uri=${encodeURIComponent(LOGIN_URL)}`;
+      window.location.replace(logoutUrl);
+    });
+
+    // === Configuration: Replace with your actual API endpoints ===
+    const UPLOAD_METADATA_ENDPOINT = 'https://xhn7rtp1c7.execute-api.us-east-1.amazonaws.com/bird/uploads';
+    const SEARCH_ENDPOINT = 'https://xhn7rtp1c7.execute-api.us-east-1.amazonaws.com/bird/search/tags';
+    const URL_SEARCH_ENDPOINT = 'https://xhn7rtp1c7.execute-api.us-east-1.amazonaws.com/bird/search/thumbnail';
+    const SUBSCRIPTIONS_ENDPOINT = 'https://xhn7rtp1c7.execute-api.us-east-1.amazonaws.com/bird/subscribe';
+    const BULK_TAG_API_ENDPOINT = 'https://xhn7rtp1c7.execute-api.us-east-1.amazonaws.com/bird/tags/update';
+    // ==============================================================
+
+    // Global variables
+    let selectedFile = null;
+    let uploadHistory = JSON.parse(localStorage.getItem('uploadHistory') || '[]');
+    let selectedBirdTags = new Set(JSON.parse(localStorage.getItem('selectedBirdTags') || '[]'));
+
+    // Available bird tags (only the ones specified by user)
+    const availableBirdTags = [
+      'crows',
+      'kingfisher', 
+      'myna',
+      'owl',
+      'peacocks',
+      'pigeon',
+      'sparrow'
+    ];
+
+    // DOM elements
+    const fileInput = document.getElementById('fileInput');
+    const dropZone = document.getElementById('dropZone');
+    const filePreview = document.getElementById('filePreview');
+    const previewContent = document.getElementById('previewContent');
+    const uploadBtn = document.getElementById('uploadBtn');
+    const uploadStatus = document.getElementById('uploadStatus');
+    const uploadStatusCard = document.getElementById('uploadStatusCard');
+    const statusIcon = document.getElementById('statusIcon');
+    const uploadProgress = document.getElementById('uploadProgress');
+    const progressBar = document.getElementById('progressBar');
+    const progressPercentage = document.getElementById('progressPercentage');
+    const uploadSpeed = document.getElementById('uploadSpeed');
+    const removeFileBtn = document.getElementById('removeFile');
+    const fileName = document.getElementById('fileName');
+    const fileSize = document.getElementById('fileSize');
+    const fileType = document.getElementById('fileType');
+    const uploadHistoryDiv = document.getElementById('uploadHistory');
+
+    // Subscription elements
+    const birdTagsGrid = document.getElementById('birdTagsGrid');
+    const selectedTagsDisplay = document.getElementById('selectedTagsDisplay');
+    const selectedCount = document.getElementById('selectedCount');
+    const selectAllBtn = document.getElementById('selectAllBtn');
+    const saveSubscriptionsBtn = document.getElementById('saveSubscriptionsBtn');
+    const clearSubscriptionsBtn = document.getElementById('clearSubscriptionsBtn');
+    const subscriptionStatus = document.getElementById('subscriptionStatus');
+
+    const subscriptionEmailInput = document.getElementById('subscriptionEmail');
+
+    // Initialization
+    updateUploadHistory();
+    updateUploadButton();
+    
+    // Initialize subscriptions after DOM is ready
+    document.addEventListener('DOMContentLoaded', () => {
+      initializeSubscriptions();
+
+      const savedEmail = localStorage.getItem('subscriptionEmail') || '';
+      if (subscriptionEmailInput) {
+        subscriptionEmailInput.value = savedEmail;
+      }
+      setupSubscriptionEventListeners();
+    });
+    
+    // Also try to initialize immediately in case DOM is already loaded
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initializeSubscriptions);
+    } else {
+      initializeSubscriptions();
+      const savedEmail = localStorage.getItem('subscriptionEmail') || '';
+      if (subscriptionEmailInput) {
+        subscriptionEmailInput.value = savedEmail;
+      }
+      setupSubscriptionEventListeners();
+    }
+
+    // Format file size
+    function formatFileSize(bytes) {
+      if (bytes === 0) return '0 Bytes';
+      const k = 1024;
+      const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    // Update status display
+    function updateStatus(message, type = 'info') {
+      uploadStatus.textContent = message;
+      // Update icon
+      const iconColors = {
+        info: 'bg-slate-100 text-slate-400',
+        success: 'bg-emerald-100 text-emerald-600',
+        error: 'bg-red-100 text-red-600',
+        warning: 'bg-yellow-100 text-yellow-600',
+        loading: 'bg-blue-100 text-blue-600'
+      };
+      statusIcon.className = `flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center ${iconColors[type] || iconColors.info}`;
+      // Update icon
+      const icons = {
+        info: 'M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z',
+        success: 'M4.5 12.75l6 6 9-13.5',
+        error: 'M6 18L18 6M6 6l12 12',
+        loading: 'M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99'
+      };
+      statusIcon.innerHTML = `<svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="${icons[type] || icons.info}" />
+      </svg>`;
+    }
+
+    // Update upload button state
+    function updateUploadButton() {
+      if (selectedFile) {
+        uploadBtn.disabled = false;
+        uploadBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      } else {
+        uploadBtn.disabled = true;
+        uploadBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      }
+    }
+
+    // Show file preview
+    function showFilePreview(file) {
+      selectedFile = file;
+      filePreview.classList.remove('hidden');
+      // Update file info
+      fileName.textContent = file.name;
+      fileSize.textContent = formatFileSize(file.size);
+      fileType.textContent = file.type || 'Unknown type';
+      // Clear preview content
+      previewContent.innerHTML = '';
+      const fileExt = file.name.split('.').pop().toLowerCase();
+      if (['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(fileExt)) {
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+        img.alt = 'Preview image';
+        img.className = 'w-full h-64 object-cover';
+        img.onload = () => URL.revokeObjectURL(img.src);
+        previewContent.appendChild(img);
+      } else if (['mp4', 'webm', 'ogg', 'mov'].includes(fileExt)) {
+        const video = document.createElement('video');
+        video.src = URL.createObjectURL(file);
+        video.controls = true;
+        video.className = 'w-full h-64 object-cover bg-black';
+        video.onload = () => URL.revokeObjectURL(video.src);
+        previewContent.appendChild(video);
+      } else if (['mp3', 'wav', 'flac', 'ogg'].includes(fileExt)) {
+        const audioContainer = document.createElement('div');
+        audioContainer.className = 'flex flex-col items-center justify-center h-64 p-6';
+        const icon = document.createElement('div');
+        icon.className = 'w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-4';
+        icon.innerHTML = `<svg class="w-8 h-8 text-purple-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 11-.99-3.467l2.31-.66a2.25 2.25 0 001.632-2.163zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 01-.99-3.467l2.31-.66A2.25 2.25 0 009 15.553z" />
+        </svg>`;
+        const audio = document.createElement('audio');
+        audio.src = URL.createObjectURL(file);
+        audio.controls = true;
+        audio.className = 'w-full max-w-xs';
+        audio.onload = () => URL.revokeObjectURL(audio.src);
+        audioContainer.appendChild(icon);
+        audioContainer.appendChild(audio);
+        previewContent.appendChild(audioContainer);
+      } else {
+        const fileContainer = document.createElement('div');
+        fileContainer.className = 'flex flex-col items-center justify-center h-64 p-6';
+        const icon = document.createElement('div');
+        icon.className = 'w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mb-4';
+        icon.innerHTML = `<svg class="w-8 h-8 text-slate-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+        </svg>`;
+        const text = document.createElement('p');
+        text.className = 'text-slate-600 text-center';
+        text.textContent = 'Cannot preview this file type';
+        fileContainer.appendChild(icon);
+        fileContainer.appendChild(text);
+        previewContent.appendChild(fileContainer);
+      }
+      updateUploadButton();
+      updateStatus('File selected, ready to upload', 'success');
+    }
+
+    // Hide file preview
+    function hideFilePreview() {
+      selectedFile = null;
+      filePreview.classList.add('hidden');
+      fileInput.value = '';
+      updateUploadButton();
+      updateStatus('Please select a file to upload', 'info');
+    }
+
+    // Update upload history
+    function updateUploadHistory() {
+      if (uploadHistory.length === 0) {
+        uploadHistoryDiv.innerHTML = '<p class="text-slate-400 italic">No upload history</p>';
+        return;
+      }
+      uploadHistoryDiv.innerHTML = uploadHistory.slice(-3).reverse().map(item => `
+        <div class="flex items-center justify-between p-2 bg-white rounded border border-slate-100">
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-medium text-slate-700 truncate">${item.filename}</p>
+            <p class="text-xs text-slate-500">${item.date}</p>
+          </div>
+          <div class="flex-shrink-0">
+            <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${item.status === 'success' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}">
+              ${item.status === 'success' ? 'Success' : 'Failed'}
+            </span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Add to upload history
+    function addToHistory(filename, status) {
+      const historyItem = {
+        filename,
+        status,
+        date: new Date().toLocaleString('en-US')
+      };
+      uploadHistory.push(historyItem);
+      if (uploadHistory.length > 10) {
+        uploadHistory = uploadHistory.slice(-10);
+      }
+      localStorage.setItem('uploadHistory', JSON.stringify(uploadHistory));
+      updateUploadHistory();
+    }
+
+    // Drag and drop event handlers
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+      dropZone.addEventListener(eventName, preventDefaults, false);
+      document.body.addEventListener(eventName, preventDefaults, false);
+    });
+
+    function preventDefaults(e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+
+    ['dragenter', 'dragover'].forEach(eventName => {
+      dropZone.addEventListener(eventName, highlight, false);
+    });
+
+    ['dragleave', 'drop'].forEach(eventName => {
+      dropZone.addEventListener(eventName, unhighlight, false);
+    });
+
+    function highlight() {
+      dropZone.classList.add('border-emerald-500', 'bg-emerald-50');
+    }
+
+    function unhighlight() {
+      dropZone.classList.remove('border-emerald-500', 'bg-emerald-50');
+    }
+
+    dropZone.addEventListener('drop', handleDrop, false);
+
+    function handleDrop(e) {
+      const dt = e.dataTransfer;
+      const files = dt.files;
+      if (files.length > 0) {
+        handleFileSelect(files[0]);
+      }
+    }
+
+    // File select handler
+    function handleFileSelect(file) {
+      // File size check
+      const maxSize = 100 * 1024 * 1024; // 100MB
+      if (file.size > maxSize) {
+        updateStatus('File too large, max 100MB supported', 'error');
+        return;
+      }
+      // File type check
+      const allowedTypes = ['image/', 'video/', 'audio/'];
+      const isValidType = allowedTypes.some(type => file.type.startsWith(type));
+      if (!isValidType) {
+        updateStatus('Unsupported file type', 'error');
+        return;
+      }
+      showFilePreview(file);
+    }
+
+    // Event listeners
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files.length > 0) {
+        handleFileSelect(e.target.files[0]);
+      }
+    });
+
+    removeFileBtn.addEventListener('click', hideFilePreview);
+
+    // Upload flow:
+    uploadBtn.addEventListener('click', async () => {
+      if (!selectedFile) {
+        updateStatus('Please select a file first', 'warning');
+        return;
+      }
+      const file = selectedFile;
+      const filename = file.name;
+      const contentType = file.type || 'application/octet-stream';
+      try {
+        // Show progress bar
+        uploadProgress.classList.remove('hidden');
+        uploadBtn.disabled = true;
+        updateStatus('Requesting upload link...', 'loading');
+        const metadataResponse = await fetch(UPLOAD_METADATA_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ filename, 'content-type': contentType })
+        });
+        if (!metadataResponse.ok) {
+          throw new Error(`Metadata request failed: ${metadataResponse.statusText}`);
+        }
+        const { url: presignedUrl } = await metadataResponse.json();
+        updateStatus('Uploading file to S3...', 'loading');
+        // Simulate progress
+        let progress = 0;
+        const progressInterval = setInterval(() => {
+          progress += Math.random() * 15;
+          if (progress > 90) progress = 90;
+          progressBar.style.width = `${progress}%`;
+          progressPercentage.textContent = `${Math.round(progress)}%`;
+        }, 200);
+        const uploadResponse = await fetch(presignedUrl, {
+          method: 'PUT',
+          headers: { 'Content-Type': contentType },
+          body: file
+        });
+        clearInterval(progressInterval);
+        if (!uploadResponse.ok) {
+          throw new Error(`Upload failed: ${uploadResponse.statusText}`);
+        }
+        // Complete progress
+        progressBar.style.width = '100%';
+        progressPercentage.textContent = '100%';
+        updateStatus('Upload successful! File is being processed in the background...', 'success');
+        addToHistory(filename, 'success');
+        // Reset state
+        setTimeout(() => {
+          hideFilePreview();
+          uploadProgress.classList.add('hidden');
+          progressBar.style.width = '0%';
+          progressPercentage.textContent = '0%';
+          uploadBtn.disabled = false;
+        }, 2000);
+      } catch (err) {
+        console.error(err);
+        updateStatus(`Error: ${err.message}`, 'error');
+        addToHistory(filename, 'error');
+        uploadProgress.classList.add('hidden');
+        progressBar.style.width = '0%';
+        progressPercentage.textContent = '0%';
+        uploadBtn.disabled = false;
+      }
+    });
+
+    // Search by tag(s):
+    document.getElementById('tagSearchForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusP = document.getElementById('queryStatus');
+      statusP.textContent = '';
+      const tagsInput = document.getElementById('tags').value.trim();
+      if (!tagsInput) {
+        statusP.textContent = 'Please enter at least one bird species';
+        return;
+      }
+      const tags = tagsInput.split(',').map(t => t.trim()).filter(Boolean);
+      const payload = { mode: 'species', tags };
+      try {
+        statusP.textContent = 'Searching...';
+        const response = await fetch(SEARCH_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!response.ok) {
+          throw new Error(`Search failed: ${response.statusText}`);
+        }
+        const data = await response.json();
+        renderSearchResults(data.links || []);
+        statusP.textContent = (data.links && data.links.length > 0) ? 'Search complete' : '';
+      } catch (err) {
+        statusP.textContent = `Error: ${err.message}`;
+      }
+    });
+
+    // Search by thumbnail URL:
+    document.getElementById('urlSearchForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusP = document.getElementById('queryStatus');
+      statusP.textContent = '';
+      const resultsDiv = document.getElementById('resultsContainer');
+      const noResultsP = document.getElementById('noResults');
+      resultsDiv.innerHTML = '';
+      noResultsP.classList.add('hidden');
+      const thumbUrl = document.getElementById('thumbnailUrl').value.trim();
+      if (!thumbUrl) {
+        statusP.textContent = 'Please enter a thumbnail URL';
+        return;
+      }
+      try {
+        statusP.textContent = 'Searching for full-size image...';
+        const response = await fetch(URL_SEARCH_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode: 'thumbnail', thumbnail_url: thumbUrl })
+        });
+        if (!response.ok) {
+          throw new Error(`URL search failed: ${response.statusText}`);
+        }
+        const data = await response.json();
+        renderSearchResults(data.links || []);
+        statusP.textContent = (data.links && data.links.length > 0) ? 'Search complete' : '';
+      } catch (err) {
+        statusP.textContent = `Error: ${err.message}`;
+      }
+    });
+
+    // Search by Tag Counts (AND logic)
+    const tagCountInputs = document.getElementById('tagCountInputs');
+    const addTagCountBtn = document.getElementById('addTagCountBtn');
+    let tagCountIndex = 0;
+    function addTagCountInput(tag = '', count = '') {
+      const idx = tagCountIndex++;
+      const wrapper = document.createElement('div');
+      wrapper.className = 'flex items-center gap-4';
+      wrapper.innerHTML = `
+        <input type="text" class="tag-input bg-white border border-slate-300 rounded-lg px-4 py-2.5 text-slate-700" placeholder="Tag" value="${tag}">
+        <input type="number" min="1" class="count-input bg-white border border-slate-300 rounded-lg px-4 py-2.5 text-slate-700" placeholder="Count" value="${count}">
+        <button type="button" class="remove-tag-btn text-red-500 hover:text-red-700 text-lg" title="Remove">×</button>
+      `;
+      wrapper.querySelector('.remove-tag-btn').onclick = () => {
+        tagCountInputs.removeChild(wrapper);
+      };
+      tagCountInputs.appendChild(wrapper);
+    }
+    addTagCountInput();
+    addTagCountBtn.onclick = () => addTagCountInput();
+    document.getElementById('countsSearchForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusP = document.getElementById('queryStatus');
+      statusP.textContent = '';
+      const tagInputs = tagCountInputs.querySelectorAll('.tag-input');
+      const countInputs = tagCountInputs.querySelectorAll('.count-input');
+      const tags_with_counts = {};
+      let valid = false;
+      for (let i = 0; i < tagInputs.length; i++) {
+        const tag = tagInputs[i].value.trim();
+        const count = parseInt(countInputs[i].value, 10);
+        if (tag && !isNaN(count) && count > 0) {
+          tags_with_counts[tag] = count;
+          valid = true;
+        }
+      }
+      if (!valid) {
+        statusP.textContent = 'Please select at least one tag';
+        return;
+      }
+      const payload = { mode: 'counts', tags_with_counts };
+      try {
+        statusP.textContent = 'Searching by tag counts...';
+        const response = await fetch(SEARCH_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!response.ok) throw new Error(`Search failed: ${response.statusText}`);
+        const data = await response.json();
+        renderSearchResults(data.links || []);
+        statusP.textContent = (data.links && data.links.length > 0) ? 'Search complete' : '';
+      } catch (err) {
+        statusP.textContent = `Error: ${err.message}`;
+      }
+    });
+
+    // Search by File ID (find all files with the same tags)
+    document.getElementById('filetagsSearchForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusP = document.getElementById('queryStatus');
+      statusP.textContent = '';
+      const fileId = document.getElementById('filetagsFileId').value.trim();
+      if (!fileId) {
+        statusP.textContent = 'Please enter a file ID';
+        return;
+      }
+      const payload = { mode: 'filetags', file_id: fileId };
+      try {
+        statusP.textContent = 'Searching by file ID...';
+        const response = await fetch(SEARCH_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!response.ok) throw new Error(`Search failed: ${response.statusText}`);
+        const data = await response.json();
+        renderSearchResults(data.links || []);
+        statusP.textContent = (data.links && data.links.length > 0) ? 'Search complete' : '';
+      } catch (err) {
+        statusP.textContent = `Error: ${err.message}`;
+      }
+    });
+
+    // === Subscription functionality ===
+
+    // Initialize subscriptions
+    function initializeSubscriptions() {
+      // Check if elements exist before proceeding
+      if (!birdTagsGrid || !selectedTagsDisplay || !selectedCount) {
+        console.log('Subscription elements not found, retrying...');
+        setTimeout(initializeSubscriptions, 100);
+        return;
+      }
+      
+      renderBirdTags();
+      updateSelectedTagsDisplay();
+      // setupSubscriptionEventListeners();
+      updateSelectAllButtonText();
+    }
+
+    // Render bird tags grid
+    function renderBirdTags() {
+      birdTagsGrid.innerHTML = '';
+      availableBirdTags.forEach(tag => {
+        const tagElement = createTagElement(tag);
+        birdTagsGrid.appendChild(tagElement);
+      });
+    }
+
+    // Create individual tag element
+    function createTagElement(tag) {
+      const isSelected = selectedBirdTags.has(tag);
+      const wrapper = document.createElement('div');
+      wrapper.className = 'relative';
+      
+      const label = document.createElement('label');
+      label.className = `
+        block cursor-pointer rounded-lg border-2 p-3 text-center transition-all duration-200
+        ${isSelected 
+          ? 'border-emerald-500 bg-emerald-50 text-emerald-700 shadow-md' 
+          : 'border-slate-200 bg-white text-slate-600 hover:border-emerald-300 hover:bg-emerald-50'
+        }
+      `;
+      
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.className = 'sr-only';
+      checkbox.checked = isSelected;
+      checkbox.value = tag;
+      
+      const icon = document.createElement('div');
+      icon.className = 'text-2xl mb-2';
+      icon.innerHTML = getBirdIcon(tag);
+      
+      const text = document.createElement('span');
+      text.className = 'font-medium text-sm capitalize';
+      text.textContent = tag;
+      
+      const checkmark = document.createElement('div');
+      checkmark.className = `
+        absolute top-2 right-2 w-5 h-5 rounded-full transition-all duration-200
+        ${isSelected 
+          ? 'bg-emerald-500 text-white' 
+          : 'bg-slate-200 text-transparent'
+        }
+      `;
+      checkmark.innerHTML = `
+        <svg class="w-3 h-3 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+        </svg>
+      `;
+      
+      label.appendChild(checkbox);
+      label.appendChild(icon);
+      label.appendChild(text);
+      wrapper.appendChild(label);
+      wrapper.appendChild(checkmark);
+      
+      // Add click event
+      label.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.toggleBirdTag(tag);
+      });
+      
+      return wrapper;
+    }
+
+    // Get bird icon
+    function getBirdIcon(tag) {
+      const icons = {
+        'crows': '🐦‍⬛',      // The black bird emoji, perfect for a crow.
+        'kingfisher': '🐦',   // The generic bird emoji is blue on most platforms, fitting for a kingfisher.
+        'myna': '🦅',       // Mynas can be assertive, so the eagle is a unique icon choice.
+        'owl': '🦉',          // The specific owl emoji.
+        'peacocks': '🦚',      // The specific peacock emoji.
+        'pigeon': '🕊️',       // The dove emoji, universally used for pigeons.
+        'sparrow': '🐤'      // The baby chick emoji, for the small and cute sparrow.
+      };
+      return icons[tag] || '🐦';
+    }
+
+    // Toggle bird tag selection (global function)
+    window.toggleBirdTag = function(tag) {
+      console.log('Toggle bird tag called:', tag);
+      
+      if (selectedBirdTags.has(tag)) {
+        selectedBirdTags.delete(tag);
+        console.log('Removed tag:', tag);
+      } else {
+        selectedBirdTags.add(tag);
+        console.log('Added tag:', tag);
+      }
+      
+      // Save to local storage
+      localStorage.setItem('selectedBirdTags', JSON.stringify([...selectedBirdTags]));
+      
+      // Update UI
+      renderBirdTags();
+      updateSelectedTagsDisplay();
+      updateSelectAllButtonText();
+      
+      console.log('Current selected tags:', [...selectedBirdTags]);
+    }
+
+    // Update selected tags display
+    function updateSelectedTagsDisplay() {
+      selectedCount.textContent = selectedBirdTags.size;
+      
+      if (selectedBirdTags.size === 0) {
+        selectedTagsDisplay.innerHTML = '<span class="text-slate-400 text-sm">No tags selected</span>';
+      } else {
+        selectedTagsDisplay.innerHTML = [...selectedBirdTags]
+          .map(tag => `
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-emerald-100 text-emerald-700">
+              ${getBirdIcon(tag)} <span class="capitalize ml-1">${tag}</span>
+              <button onclick="window.toggleBirdTag('${tag}')" class="ml-2 text-emerald-600 hover:text-emerald-800 transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                </svg>
+              </button>
+            </span>
+          `).join('');
+      }
+    }
+
+    // Setup subscription event listeners
+    function setupSubscriptionEventListeners() {
+      // Select all button
+      selectAllBtn.addEventListener('click', () => {
+        if (selectedBirdTags.size === availableBirdTags.length) {
+          // If all selected, clear all
+          selectedBirdTags.clear();
+        } else {
+          // Otherwise select all
+          selectedBirdTags = new Set(availableBirdTags);
+        }
+        
+        localStorage.setItem('selectedBirdTags', JSON.stringify([...selectedBirdTags]));
+        renderBirdTags();
+        updateSelectedTagsDisplay();
+        updateSelectAllButtonText();
+      });
+
+      // Clear selection button
+      clearSubscriptionsBtn.addEventListener('click', () => {
+        if (selectedBirdTags.size > 0) {
+          selectedBirdTags.clear();
+          localStorage.setItem('selectedBirdTags', JSON.stringify([]));
+          renderBirdTags();
+          updateSelectedTagsDisplay();
+          updateSelectAllButtonText();
+          showSubscriptionStatus('All selections cleared', 'info');
+        }
+      });
+
+      // Save subscriptions button
+      saveSubscriptionsBtn.addEventListener('click', async () => {
+        if (selectedBirdTags.size === 0) {
+          showSubscriptionStatus('Please select at least one tag', 'warning');
+          return;
+        }
+
+        const email = subscriptionEmailInput.value.trim();
+        if (!email) {
+          showSubscriptionStatus('Please enter your email', 'warning');
+          return;
+        }
+        if (!/^[\w\.-]+@[\w\.-]+\.\w+$/.test(email)) {
+          showSubscriptionStatus('Invalid email format', 'error');
+          return;
+        }
+        
+        localStorage.setItem('subscriptionEmail', email);
+        try {
+          saveSubscriptionsBtn.disabled = true;
+          saveSubscriptionsBtn.innerHTML = `
+            <svg class="animate-spin w-5 h-5 mr-2 -ml-1" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            Saving...`;
+          showSubscriptionStatus('Saving subscription preferences...', 'loading');
+          // Get user token if available
+          const idToken = localStorage.getItem('idToken');
+          const headers = {
+            'Content-Type': 'application/json'
+          };
+          if (idToken) {
+            headers['Authorization'] = `Bearer ${idToken}`;
+          }
+          function capitalizeTag(tag) {
+            return tag.charAt(0).toUpperCase() + tag.slice(1).toLowerCase();
+          }
+          const tagsToSend = [...selectedBirdTags].map(capitalizeTag);
+          const response = await fetch(SUBSCRIPTIONS_ENDPOINT, {
+            method: 'POST',
+            headers: headers,
+            body: JSON.stringify({
+              email: email,
+              tags: tagsToSend
+            })
+          });
+          if (!response.ok) {
+            throw new Error(`Save failed: ${response.statusText}`);
+          }
+          const data = await response.json();
+          showSubscriptionStatus('Subscription preferences saved successfully!', 'success');
+        } catch (error) {
+          console.error('Failed to save subscriptions:', error);
+          showSubscriptionStatus(`Save failed: ${error.message}`, 'error');
+        } finally {
+          saveSubscriptionsBtn.disabled = false;
+          saveSubscriptionsBtn.innerHTML = `
+            <svg class="w-5 h-5 mr-2 -ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+            </svg>
+            Save Subscription`;
+        }
+      });
+    }
+
+    // Show subscription status message
+    function showSubscriptionStatus(message, type = 'info') {
+      const colors = {
+        info: 'text-slate-600',
+        success: 'text-emerald-600', 
+        error: 'text-red-600',
+        warning: 'text-yellow-600',
+        loading: 'text-blue-600'
+      };
+      
+      subscriptionStatus.textContent = message;
+      subscriptionStatus.className = `mt-4 text-sm text-center h-6 ${colors[type] || colors.info}`;
+      
+      // Auto clear status message (except error messages)
+      if (type !== 'error') {
+        setTimeout(() => {
+          subscriptionStatus.textContent = '';
+        }, 3000);
+      }
+    }
+
+    // Update select all button text
+    function updateSelectAllButtonText() {
+      selectAllBtn.textContent = selectedBirdTags.size === availableBirdTags.length ? 'Clear All' : 'Select All';
+    }
+
+    // Bulk delete
+    document.getElementById('bulkDeleteForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const statusDiv = document.getElementById('bulkDeleteStatus');
+      statusDiv.textContent = '';
+      statusDiv.className = 'mt-3 text-sm min-h-[24px] text-slate-600';
+
+      const urls = document.getElementById('bulkDeleteUrls').value
+        .split('\n')
+        .map(x => x.trim())
+        .filter(x => x);
+
+      if (!urls.length) {
+        statusDiv.textContent = 'Please enter at least one file URL.';
+        statusDiv.classList.add('text-red-600');
+        return;
+      }
+
+      statusDiv.textContent = 'Submitting delete request...';
+      statusDiv.classList.remove('text-red-600');
+      statusDiv.classList.add('text-blue-600');
+      try {
+        // Replace with your backend API endpoint
+        const DELETE_API_ENDPOINT = 'https://xhn7rtp1c7.execute-api.us-east-1.amazonaws.com/bird/files/delete';
+        const res = await fetch(DELETE_API_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url: urls }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.message || 'Server error');
+        }
+        let html = '';
+        (data.results || []).forEach(result => {
+          html += `<div class="mb-1">${result.file_key}: <span class="font-medium">${result.status}</span>`;
+          if (result.thumbnail_deleted !== undefined) {
+            html += ` <span class="text-xs text-slate-500">Thumbnail deleted: ${result.thumbnail_deleted ? 'Success' : 'Failed'}</span>`;
+          }
+          html += '</div>';
+        });
+        statusDiv.innerHTML = html || 'No result returned.';
+        statusDiv.className = 'mt-3 text-sm min-h-[24px] text-emerald-700';
+      } catch (err) {
+        statusDiv.textContent = 'Error: ' + err.message;
+        statusDiv.classList.add('text-red-600');
+      }
+    });
+
+    // Bulk tag/untag
+    document.getElementById('bulkTagForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const statusDiv = document.getElementById('bulkTagStatus');
+      statusDiv.textContent = '';
+      statusDiv.className = 'mt-3 text-sm min-h-[24px] text-slate-600';
+
+      // Get URL list
+      const urls = document.getElementById('bulkTagUrls').value
+        .split('\n')
+        .map(x => x.trim())
+        .filter(x => x);
+
+      // Operation type
+      const operation = document.getElementById('bulkTagOperation').value; // 1=add, 0=remove
+
+      // Tags and counts
+      const tagsInput = document.getElementById('bulkTagTags').value.trim();
+      // Format: Crow,1;Pigeon,2
+      const tags_with_counts = {};
+      if (tagsInput) {
+        tagsInput.split(';').forEach(pair => {
+          const [tag, count] = pair.split(',').map(x => x.trim());
+          if (tag && count && !isNaN(Number(count))) {
+            tags_with_counts[tag] = Number(count);
+          }
+        });
+      }
+
+      if (!urls.length) {
+        statusDiv.textContent = 'Please enter at least one file URL.';
+        statusDiv.classList.add('text-red-600');
+        return;
+      }
+      if (Object.keys(tags_with_counts).length === 0) {
+        statusDiv.textContent = 'Please enter at least one tag and count.';
+        statusDiv.classList.add('text-red-600');
+        return;
+      }
+
+      statusDiv.textContent = 'Submitting bulk tag request...';
+      statusDiv.classList.remove('text-red-600');
+      statusDiv.classList.add('text-blue-600');
+      try {
+        // Replace with your backend API endpoint
+        const BULK_TAG_API_ENDPOINT = 'https://xhn7rtp1c7.execute-api.us-east-1.amazonaws.com/bird/tags/update';
+        console.log('Submitting parameters:', {
+          urls,
+          tags_with_counts,
+          operation: Number(operation)
+        });
+        const res = await fetch(BULK_TAG_API_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            url: urls,
+            operation: String(operation),
+            tags: Object.entries(tags_with_counts).map(([tag, count]) => `${tag},${count}`)
+          }),
+        });
+        const data = await res.json();
+        console.log('bulk tag response:', data);
+        if (!res.ok) {
+          throw new Error(data.message || 'Server error');
+        }
+        let html = '';
+        (data.results || []).forEach(result => {
+          html += `<div class=\"mb-1\">${result.file_key}: <span class=\"font-medium\">${result.status}</span></div>`;
+        });
+        statusDiv.innerHTML = html || 'No result returned.';
+        statusDiv.className = 'mt-3 text-sm min-h-[24px] text-emerald-700';
+      } catch (err) {
+        statusDiv.textContent = 'Error: ' + err.message;
+        statusDiv.classList.add('text-red-600');
+      }
+    });
+
+    // Helper: Render search results (reuse your existing logic)
+    function renderSearchResults(links) {
+      const resultsDiv = document.getElementById('resultsContainer');
+      const noResultsP = document.getElementById('noResults');
+      resultsDiv.innerHTML = '';
+      noResultsP.classList.add('hidden');
+      if (!links || links.length === 0) {
+        noResultsP.classList.remove('hidden');
+        return;
+      }
+      links.forEach((linkUrl) => {
+        const elementWrapper = document.createElement('div');
+        elementWrapper.className = 'bg-slate-50 rounded-lg shadow-md overflow-hidden transition-all hover:shadow-xl group p-4 flex items-center justify-center';
+        const urlText = document.createElement('span');
+        urlText.className = 'break-all text-emerald-700 text-sm';
+        urlText.textContent = linkUrl;
+        elementWrapper.appendChild(urlText);
+        resultsDiv.appendChild(elementWrapper);
+      });
+    }
+
+  </script>
+</body>
+
+</html>
